@@ -224,7 +224,7 @@ button:focus-visible {
 .arrow-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .arrow-link:hover::after { color: var(--accent); }
 
-/* ===== LISTING (the typewriter, set as text — no panel) =====
+/* ===== LISTING (typewriter text) =====
    A filled box became the heaviest thing on the page and read as a slab.
    A rule and a hanging indent carry it instead. */
 
@@ -310,7 +310,7 @@ button:focus-visible {
 
 /* Every <tr> is its own grid container, so a content-sized track would resolve
    to a different width on each row and the columns would stop lining up. Each
-   track is therefore minmax(0, Nfr) — width comes from the row, not the text. */
+   track is therefore minmax(0, Nfr) so the row determines its width. */
 .dossier tr {
   display: grid;
   gap: 18px;
@@ -407,7 +407,6 @@ button:focus-visible {
   transition: color 0.18s;
 }
 .c-links a:hover { color: var(--fg); }
-.c-links .none { color: var(--fg-faint); }
 
 /* ===== FOOTER ===== */
 

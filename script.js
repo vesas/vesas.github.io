@@ -112,8 +112,7 @@
       promptEl = document.createElement('span');
       promptEl.className = 'terminal-prompt';
       promptEl.textContent = ln.prompt;
-      // Space stays reserved but hidden until this line's turn — a fresh
-      // terminal shouldn't already show a wall of $ signs.
+      // Reserve space for each prompt until its line starts typing.
       promptEl.style.visibility = 'hidden';
       row.appendChild(promptEl);
     } else {
@@ -163,7 +162,7 @@
   let lastFrame = 0;
 
   // If frames are throttled (backgrounded tab, heavy load), don't leave the bio
-  // half-typed — put the whole thing on screen and stop.
+  // half-typed. Put the whole thing on screen and stop.
   const bail = setTimeout(() => { lineIdx = lines.length; finishAll(); }, 2500);
 
   function frame(now) {
@@ -216,9 +215,9 @@
     const name = primary
       ? `<a href="${primary.href}" target="_blank" rel="noopener">${p.title}</a>`
       : p.title;
-    const links = p.links.length
-      ? p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.text}</a>`).join('')
-      : '<span class="none">—</span>';
+    const links = p.links.map(l =>
+      `<a href="${l.href}" target="_blank" rel="noopener">${l.text}</a>`
+    ).join('');
 
     const row = document.createElement('tr');
     row.innerHTML = `
