@@ -1,3 +1,82 @@
+// Masthead artwork. Use ?art=wireframe to compare the isometric version.
+(function () {
+  const plot = document.querySelector('.plotter');
+  if (!plot) return;
+
+  function draw(points, opacity) {
+    const line = document.createElementNS(plot.namespaceURI, 'polyline');
+    line.setAttribute('points', points.join(' '));
+    line.setAttribute('opacity', opacity.toFixed(2));
+    plot.appendChild(line);
+  }
+
+  if (new URLSearchParams(location.search).get('art') === 'wireframe') {
+    // Project stacked square frames with edges at 30 degrees.
+    const slope = 1 / Math.sqrt(3);
+    function stack(x, y, radius, height, layers) {
+      const rise = radius * slope;
+      const corners = [[x - radius, y], [x, y - rise], [x + radius, y], [x, y + rise]];
+      for (let i = 0; i <= layers; i++) {
+        const frame = corners.map(([u, v]) => [u, v - height * i / layers]);
+        draw([...frame, frame[0]], i === 0 || i === layers ? 1 : .44);
+      }
+      corners.forEach(([u, v], i) => draw([[u, v], [u, v - height]], i === 1 ? .3 : 1));
+    }
+
+    // Connect the three modules along the same axes as the frames.
+    const base = 106;
+    for (const direction of [-1, 1]) {
+      const x = offset => 180 + direction * offset;
+      for (const y of [base, base - 6, base - 12]) {
+        draw([[x(42), y], [x(62), y - 20 * slope], [x(81), y - slope]], .62);
+      }
+      stack(x(108), base - slope, 27, 38, 3);
+      draw([[x(135), base - slope], [x(172), base - 38 * slope]], .45);
+    }
+    stack(180, base, 42, 62, 7);
+    return;
+  }
+
+  // Offset each slice of the wave to create overlapping folds.
+  const slices = 40;
+  for (let i = 0; i <= slices; i++) {
+    const depth = i / slices;
+    const points = [];
+    for (let x = 1; x < 360; x += 2) {
+      const u = x / 360;
+      const envelope = Math.sin(Math.PI * u);
+      const phase = 3.6 * Math.PI * u - 2.8 * depth;
+      const wave = 43 * Math.sin(phase) + 10 * Math.sin(2 * phase + depth);
+      const y = 58 + 46 * depth + envelope * wave;
+      points.push(x + ',' + y.toFixed(2));
+    }
+
+    draw(points, 0.25 + 0.65 * depth);
+  }
+})();
+
+// Highlight the section passing under the sticky header.
+(function () {
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let current;
+
+  function updateNavigation() {
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const marker = Math.max(80, window.innerHeight * 0.22);
+    const next = atEnd ? links.at(-1) :
+      links.findLast((_, i) => sections[i].getBoundingClientRect().top <= marker);
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'location');
+    current = next;
+  }
+
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+  window.addEventListener('pageshow', updateNavigation);
+})();
+
 // ============ TERMINAL BIO ============
 // Types the bio out quickly (whole sequence lands in well under a second).
 // The same text is present in a .sr-only block in the markup for assistive tech

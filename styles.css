@@ -1,15 +1,15 @@
 
 :root {
-  --bg:        #FAF9F6;   /* warm paper, not pure white */
-  --bg-2:      #F1F0EB;   /* table header fill */
-  --fg:        #15171A;   /* ink */
-  --fg-dim:    #4E5258;
-  --fg-faint:  #6A6E75;
-  --accent:    #0E5E66;   /* deep teal */
-  --accent-soft: rgba(14, 94, 102, 0.32);
-  --row-hover: #EFF3F1;   /* paper with a faint teal cast; opaque on purpose */
-  --line:      rgba(21, 23, 26, 0.16);   /* hairlines */
-  --rule:      #15171A;                  /* full-strength structural rules */
+  --bg:        #F7F6F2;
+  --bg-2:      #EEEFE9;
+  --fg:        #202321;
+  --fg-dim:    #525952;
+  --fg-faint:  #626761;
+  --accent:    #285C50;
+  --accent-soft: rgba(40, 92, 80, 0.32);
+  --row-hover: #EAEFE9;
+  --line:      #DADBD4;
+  --rule:      #59655C;
 
   --maxw:   1180px;
   --pad:    40px;
@@ -36,10 +36,14 @@ html, body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-body { min-height: 100vh; min-height: 100dvh; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='black' opacity='.055' filter='url(%23grain)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
 
 a:focus-visible,
 button:focus-visible {
@@ -76,6 +80,12 @@ button:focus-visible {
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
+@supports (backdrop-filter: blur(1px)) {
+  .topbar {
+    background: rgba(247, 246, 242, 0.86);
+    backdrop-filter: blur(12px);
+  }
+}
 .topbar-inner {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -107,12 +117,25 @@ button:focus-visible {
   text-transform: uppercase;
 }
 .nav a {
+  position: relative;
   color: var(--fg-dim);
   text-decoration: none;
   transition: color 0.18s;
   white-space: nowrap;
 }
-.nav a:hover { color: var(--accent); }
+.nav a:hover, .nav a[aria-current] { color: var(--accent); }
+.nav a[href^="#"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 220ms ease-out;
+}
+.nav a:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
 .nav .nav-sep {
   width: 1px; height: 11px;
   background: var(--line);
@@ -129,14 +152,35 @@ button:focus-visible {
 
 /* ===== MASTHEAD ===== */
 
-.masthead { padding-top: 60px; }
+.masthead { padding-top: clamp(36px, 5vw, 68px); }
 
+.masthead-title {
+  position: relative;
+  margin-bottom: 30px;
+  color: var(--accent);
+}
 .masthead-name {
-  font-size: clamp(44px, 7.4vw, 88px);
-  font-weight: 700;
-  line-height: 0.94;
-  letter-spacing: -0.035em;
-  margin-bottom: 36px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(36px, 9vw, 108px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.plotter { display: none; }
+@media (max-width: 600px) {
+  .masthead-name { font-size: 13vw; }
+}
+@media (min-width: 601px) {
+  .masthead-name { padding-right: 35%; }
+  .plotter {
+    display: block;
+    position: absolute;
+    top: 43%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 33%;
+    opacity: .8;
+  }
 }
 
 /* The identification strip: four ruled cells across the full measure. It is
@@ -211,9 +255,9 @@ button:focus-visible {
   background: var(--accent);
   margin-left: 3px;
   vertical-align: text-bottom;
-  animation: blink 1.1s steps(1) infinite;
+  animation: pulse 1.6s ease-in-out 3;
 }
-@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse { 50% { opacity: 0.22; } }
 
 /* ===== SECTIONS =====
    Running head in the left margin, content to the right of one vertical rule
@@ -303,7 +347,7 @@ button:focus-visible {
   transition: transform 0.16s;
 }
 .dossier tbody tr:hover::before { transform: scaleY(1); }
-.dossier td { padding: 13px 0; }
+.dossier td { padding: 18px 0; }
 .dossier th:first-child,
 .dossier td:first-child { padding-left: 12px; }
 
@@ -320,7 +364,8 @@ button:focus-visible {
 }
 
 .c-name {
-  font-size: 15.5px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.35;
@@ -403,8 +448,7 @@ button:focus-visible {
 
 @media (max-width: 860px) {
   :root { --pad: 22px; }
-  .masthead { padding-top: 40px; }
-  .masthead-name { margin-bottom: 28px; }
+  .masthead-title { margin-bottom: 28px; }
 
   .ident { grid-template-columns: repeat(2, 1fr); }
   .ident > div { border-top: 1px solid var(--line); }
@@ -436,8 +480,8 @@ button:focus-visible {
   }
   .dossier tbody tr {
     grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 14px 0;
+    gap: 6px;
+    padding: 18px 0;
   }
   .dossier tbody td { padding: 0 0 0 12px; }
 }
@@ -460,6 +504,7 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .terminal-cursor { animation: none !important; opacity: 1; }
+  .nav a::after,
   .dossier tbody tr,
   .dossier tbody tr::before,
   .c-name a, .arrow-link, .nav a, .footer a, .c-links a {
