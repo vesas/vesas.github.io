@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krea 2 — Image gallery</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0 auto;
+      max-width: 1680px;
+      padding: clamp(16px, 4vw, 64px);
+      background: #faf9f6;
+      color: #20201e;
+      font-family: Arial, sans-serif;
+    }
+    header, h1 { display: flex; align-items: center }
+    header { justify-content: space-between; margin-bottom: clamp(22px, 3vw, 48px) }
+    h1 { margin: 0; gap: .3em; font-size: clamp(32px, 4vw, 60px); letter-spacing: -.065em }
+    svg { width: .86em; color: #ed572c }
+    span { color: #66635e; font: 13px monospace }
+    main { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.2vw, 20px) }
+    img { display: block; width: 100%; height: auto; border-radius: 6px }
+    a { cursor: zoom-in }
+    a:focus-visible { outline: 3px solid #ed572c; outline-offset: 3px }
+    @media (max-width: 900px) { main { grid-template-columns: repeat(2, 1fr) } }
+    @media (max-width: 540px) { main { grid-template-columns: 1fr; gap: 16px } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 0V40M0 20H40M6 6L34 34M6 34L34 6" stroke="currentColor" stroke-width="6"/>
+      </svg>
+      Krea 2
+    </h1>
+    <span>8 images</span>
+  </header>
+  <main>
+    <a href="./1.png"><img src="./1.png" width="1024" height="1024" alt="Woman sipping coffee by a café window"></a>
+    <a href="./2.png"><img src="./2.png" width="1024" height="1024" alt="Motorcyclist riding beside a mountain river"></a>
+    <a href="./3.png"><img src="./3.png" width="1024" height="1024" alt="Rainbow knitted rat on a conference table at sunset"></a>
+    <a href="./4.png"><img src="./4.png" width="1024" height="1024" alt="Pink and white balloon dog on a forest floor"></a>
+    <a href="./5.png"><img src="./5.png" width="1024" height="1024" alt="Four people in period clothing posing in a pine forest"></a>
+    <a href="./6.png"><img src="./6.png" width="1024" height="1024" alt="Child with an orange balloon in a narrow brick alley"></a>
+    <a href="./7.png"><img src="./7.png" width="1024" height="1024" alt="Cat walking along a sunlit garden path beside tulips"></a>
+    <a href="./8.png"><img src="./8.png" width="1024" height="1024" alt="Red neon Reflector sign above a diner at dusk"></a>
+  </main>
+</body>
+</html>
