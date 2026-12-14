@@ -22,7 +22,14 @@
     span { color: #66635e; font: 13px monospace }
     main { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.2vw, 20px) }
     img { display: block; width: 100%; height: auto; border-radius: 6px }
-    a { cursor: zoom-in }
+    figure { margin: 0; min-width: 0 }
+    a { display: block; cursor: zoom-in }
+    details { margin: 8px 0; color: #494640; font-size: 15px; line-height: 1.5 }
+    summary { width: fit-content; padding: 4px 0; cursor: pointer; font-weight: bold }
+    summary::marker { color: #ed572c }
+    summary:hover { text-decoration: underline }
+    details p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere }
+    summary:focus-visible,
     a:focus-visible { outline: 3px solid #ed572c; outline-offset: 3px }
     @media (max-width: 900px) { main { grid-template-columns: repeat(2, 1fr) } }
     @media (max-width: 540px) { main { grid-template-columns: 1fr; gap: 16px } }
@@ -40,22 +47,150 @@
     <p>Text-to-image generation, running locally on an NVIDIA RTX 4060 Ti (16 GB). About 23–28 seconds per image.</p>
   </header>
   <main>
-    <a href="./1.png"><img src="./1.png" width="1024" height="1024" alt="Woman sipping coffee by a café window"></a>
-    <a href="./2.png"><img src="./2.png" width="1024" height="1024" alt="Motorcyclist riding beside a mountain river"></a>
-    <a href="./3.png"><img src="./3.png" width="1024" height="1024" alt="Rainbow knitted rat on a conference table at sunset"></a>
-    <a href="./4.png"><img src="./4.png" width="1024" height="1024" alt="Pink and white balloon dog on a forest floor"></a>
-    <a href="./5.png"><img src="./5.png" width="1024" height="1024" alt="Four people in period clothing posing in a pine forest"></a>
-    <a href="./6.png"><img src="./6.png" width="1024" height="1024" alt="Child with an orange balloon in a narrow brick alley"></a>
-    <a href="./7.png"><img src="./7.png" width="1024" height="1024" alt="Cat walking along a sunlit garden path beside tulips"></a>
-    <a href="./8.png"><img src="./8.png" width="1024" height="1024" alt="Red neon Reflector sign above a diner at dusk"></a>
-    <a href="./9.png"><img src="./9.png" width="1280" height="1024" alt="Woman pouring tea on a train passing through a snowy forest"></a>
-    <a href="./10.png"><img src="./10.png" width="1280" height="1024" alt="Paper elephant beside a person with a red umbrella at a tram stop"></a>
-    <a href="./11.png"><img src="./11.png" width="1280" height="1024" alt="Person adjusting a telescope beneath the northern lights"></a>
-    <a href="./12.png"><img src="./12.png" width="1280" height="1024" alt="Sea turtle swimming beside a submerged train carriage"></a>
-    <a href="./13.png"><img src="./13.png" width="1280" height="1024" alt="Mechanic repairing a bicycle beside a sleeping orange cat"></a>
-    <a href="./14.png"><img src="./14.png" width="1280" height="1024" alt="Man examining a record sleeve among rows of vinyl records"></a>
-    <a href="./15.png"><img src="./15.png" width="1280" height="1024" alt="Red car parked on a cobblestone street lined with pastel houses"></a>
-    <a href="./16.png"><img src="./16.png" width="1280" height="1024" alt="Woman in a yellow jacket kneeling beside a basket of mushrooms in a forest"></a>
+    <figure>
+      <a href="./1.png"><img src="./1.png" width="1024" height="1024" alt="Woman sipping coffee by a café window"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>woman sitting in a cozy cafe in helsinki having espresso, deep in her thoughts, looking out from the window towards the street. only one cup, realistic. artistic. canon 6d. 35mm.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./2.png"><img src="./2.png" width="1024" height="1024" alt="Motorcyclist riding beside a mountain river"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>john wick driving a motorcycle in tornio river valley, realistic. artistic. canon 6d. 35mm.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./3.png"><img src="./3.png" width="1024" height="1024" alt="Rainbow knitted rat on a conference table at sunset"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>crocheted colorful rat on an modern meeting room office table. sunset visible through windows. empty office. realistic. artistic. canon 6d. 35mm.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./4.png"><img src="./4.png" width="1024" height="1024" alt="Pink and white balloon dog on a forest floor"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>balloon animal in a finnish forest. artistic. canon 6d. 35mm.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./5.png"><img src="./5.png" width="1024" height="1024" alt="Four people in period clothing posing in a pine forest"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>a 1500's era finnish family standing in finnish forest at mid day. artistic. canon 6d. 35mm.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./6.png"><img src="./6.png" width="1024" height="1024" alt="Child with an orange balloon in a narrow brick alley"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>london back alley in 1980's. a child walking in a distance with a bright orange helium balloon. bright summer day. canon 6d 50mm</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./7.png"><img src="./7.png" width="1024" height="1024" alt="Cat walking along a sunlit garden path beside tulips"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>cat walking on a garden path. tulips and roses grow in the garden. summer day. lens flare from garden pond. realistic, artistic. canon 6d 50mm.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./8.png"><img src="./8.png" width="1024" height="1024" alt="Red neon Reflector sign above a diner at dusk"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>american small town main street in the 50's, diner. realistic. twilight. neon sign with text "reflector". sign with text "diner". sign with text "pharmacy".  canon 6d 50mm.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./9.png"><img src="./9.png" width="1280" height="1024" alt="Woman pouring tea on a train passing through a snowy forest"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>A cinematic photograph taken inside a vintage European dining car on a night train travelling through the snowy Finnish countryside. A young woman with freckles and slightly messy auburn hair is pouring hot tea from a polished silver teapot into a delicate porcelain cup. Steam curls through the warm light of a small brass table lamp. On the dark wooden table lies an open handwritten notebook, a half-eaten cinnamon bun, and a folded newspaper with the clearly readable headline “THE LAST TRAIN”. Her face is reflected in the rain-streaked window, beyond which a snowy pine forest blurs past under a deep blue twilight sky. Other passengers are visible further down the carriage. Rich burgundy velvet upholstery, intricate brass fittings, realistic skin texture, natural imperfections, contrasting warm and cool lighting. Shot on Kodak Portra 800, 35mm lens, documentary photography, intimate candid composition, subtle film grain.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./10.png"><img src="./10.png" width="1280" height="1024" alt="Paper elephant beside a person with a red umbrella at a tram stop"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>A life-sized elephant made entirely of folded white paper standing at an empty Helsinki tram stop on a rainy November evening. Its delicate origami folds are slightly damp, with tiny raindrops collecting along the creases. Warm yellow light from an approaching tram reflects off the wet cobblestones. A single elderly woman holding a red umbrella waits beside it, completely unbothered. Candid street photography, natural proportions, subtle film grain, muted Nordic colors, 35mm lens, cinematic realism.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./11.png"><img src="./11.png" width="1280" height="1024" alt="Person adjusting a telescope beneath the northern lights"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>An ultra-realistic photograph of a lone scientist standing on the roof of a remote Arctic research station at midnight, wearing a bright orange expedition parka with frost-covered fur trim. A magnificent green and violet aurora borealis stretches across the star-filled sky. The scientist is adjusting a large scientific telescope with gloved hands, their breath visible in the freezing air. Warm amber light spills from the station's windows onto the wind-sculpted snow. Snow-covered satellite dishes, frozen cables, weather instruments and distant jagged mountains. Fine snow particles blowing sideways, subtle ice crystals catching the light. The aurora is faintly reflected in the scientist's protective goggles. National Geographic expedition photography, physically accurate lighting, rich natural colors, extraordinary environmental detail, wide-angle 24mm lens, cinematic composition, authentic and believable.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./12.png"><img src="./12.png" width="1280" height="1024" alt="Sea turtle swimming beside a submerged train carriage"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>A remarkably realistic underwater photograph of an abandoned New York subway carriage resting on the shallow tropical seabed. A large sea turtle swims gracefully through the open sliding doors, while hundreds of tiny silver fish swirl around the rusted metal handrails. Colorful coral and sea anemones grow over the old plastic seats. Sunlight filters through the broken windows, casting intricate, shimmering patterns across the carriage floor. A faded subway map is still visible on the wall. In the distance, a scuba diver with a yellow oxygen tank shines a flashlight into the darkness of the next carriage. Suspended particles, tiny air bubbles, authentic underwater color absorption, beautifully preserved mechanical details. Award-winning underwater photography, wide-angle lens, natural sunlight, exceptional clarity, hauntingly peaceful atmosphere.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./13.png"><img src="./13.png" width="1280" height="1024" alt="Mechanic repairing a bicycle beside a sleeping orange cat"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>A candid photograph of a bicycle mechanic in his early forties, wearing a faded navy blue T-shirt and a stained canvas apron, crouching beside an upside-down bicycle and carefully adjusting the rear derailleur. His fingers are darkened with grease. The small workshop is filled with hanging bicycle wheels, neatly arranged hand tools on a wooden pegboard, cardboard boxes of spare parts and an old radio. A slightly overweight ginger cat sleeps on a folded jacket on a stool. Soft daylight enters through the open garage door, revealing a quiet residential street outside. Worn concrete floor, chipped paint, subtle dust and everyday clutter. Authentic European neighborhood atmosphere, natural human proportions, realistic textures, candid documentary photography, 35mm lens, understated colors, ordinary life captured beautifully.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./14.png"><img src="./14.png" width="1280" height="1024" alt="Man examining a record sleeve among rows of vinyl records"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>A candid photograph of a 65-year-old Japanese man wearing a faded denim shirt, sitting cross-legged on the wooden floor of his small apartment in Tokyo, surrounded by an enormous collection of vinyl records. He is carefully examining an album cover. Vintage wooden speakers, a turntable, overflowing bookshelves, trailing houseplants and a sleeping tabby cat. Late afternoon sunlight filtering through bamboo blinds, casting warm stripes across the room. Beautifully lived-in atmosphere, rich textures, analog photography, Kodak Portra 400, 35mm lens.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./15.png"><img src="./15.png" width="1280" height="1024" alt="Red car parked on a cobblestone street lined with pastel houses"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>A low-angle street photograph of a small red 1980s Fiat Panda parked on a narrow cobblestone street in a picturesque Italian village immediately after a summer thunderstorm. Front three-quarter view. The car has a clearly visible rectangular white Italian license plate reading exactly “FI 482731” in crisp black characters. Tiny water droplets cover the car. Weathered pastel-colored buildings, green wooden shutters, climbing vines, terracotta flowerpots and laundry hanging between buildings. Golden evening sunlight breaks through the dark storm clouds, illuminating the wet cobblestones. A small dog stands in an open doorway. Rich natural colors, atmospheric depth, beautiful travel photography, 28mm lens. No other visible text or signage.</p>
+        </details>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="./16.png"><img src="./16.png" width="1280" height="1024" alt="Woman in a yellow jacket kneeling beside a basket of mushrooms in a forest"></a>
+      <figcaption>
+        <details>
+          <summary>Prompt</summary>
+          <p>An intimate environmental portrait of an elderly Finnish woman wearing a mustard yellow raincoat and a patterned woolen scarf, crouching in a lush autumn forest beside a wicker basket filled with golden chanterelle mushrooms. She looks directly at the camera with a warm, genuine smile. Tiny droplets of moisture on her raincoat, weathered hands, detailed wrinkles, soft green moss, fallen birch leaves, blueberries and delicate ferns covering the forest floor. Mist between the tall pine trees in the background. Soft overcast daylight, authentic Nordic atmosphere, exceptionally detailed nature photography, 50mm lens.</p>
+        </details>
+      </figcaption>
+    </figure>
   </main>
 </body>
 </html>
