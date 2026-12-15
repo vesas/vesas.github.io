@@ -2,6 +2,7 @@
 :root {
   --bg:        #F7F6F2;
   --bg-2:      #EEEFE9;
+  --topbar:    rgba(247, 246, 242, 0.86);
   --fg:        #202321;
   --fg-dim:    #525952;
   --fg-faint:  #626761;
@@ -19,6 +20,23 @@
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   color-scheme: light;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg:        #171B19;
+    --bg-2:      #212724;
+    --topbar:    rgba(23, 27, 25, 0.86);
+    --fg:        #F1F0E9;
+    --fg-dim:    #C1C9C2;
+    --fg-faint:  #A3AEA6;
+    --accent:    #8AD5BC;
+    --accent-soft: rgba(138, 213, 188, 0.38);
+    --row-hover: #26342E;
+    --line:      #39423D;
+    --rule:      #798C80;
+  }
 }
 
 /* ===== BASE ===== */
@@ -82,7 +100,7 @@ button:focus-visible {
 }
 @supports (backdrop-filter: blur(1px)) {
   .topbar {
-    background: rgba(247, 246, 242, 0.86);
+    background: var(--topbar);
     backdrop-filter: blur(12px);
   }
 }
